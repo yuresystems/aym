@@ -1,0 +1,75 @@
+---
+interface Props {
+  locale?: "es" | "en"
+}
+
+const { locale = "es" } = Astro.props
+
+const translations = {
+  en: {
+    title: "Tourist Transport from La Cruz, Guanacaste",
+    subtitle:
+      "Discover the natural beauty of Costa Rica with our reliable and eco-friendly transportation services. From pristine beaches to majestic volcanoes.",
+    cta: "Book Now",
+  },
+  es: {
+    title: "Transporte turístico desde La Cruz, Guanacaste",
+    subtitle:
+      "Descubre la belleza natural de Costa Rica con nuestros servicios de transporte confiables y ecológicos. Desde playas vírgenes hasta volcanes majestuosos.",
+    cta: "Reserva ahora",
+  },
+}
+
+const t = translations[locale]
+---
+
+<section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+  <div class="absolute inset-0">
+    <div
+      id="hero-bg"
+      class="absolute inset-0 bg-cover bg-center bg-no-repeat"
+      style="background-image: url('/buseta-horizontal.jpeg?height=1080&width=1920');"
+    >
+    </div>
+
+    <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-transparent"></div>
+
+    <div
+      id="hero-fg"
+      class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-emerald-900/20 to-transparent"
+    >
+    </div>
+  </div>
+
+  <div class="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">{t.title}</h1>
+      <p class="text-xl sm:text-2xl text-gray-200 mb-8 leading-relaxed">{t.subtitle}</p>
+      <button
+        class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white px-8 py-4 text-lg font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+      >
+        {t.cta}
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2 h-5 w-5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+    <div class="w-6 h-10 border-2 border-white rounded-full flex justify-center">
+      <div class="w-1 h-3 bg-white rounded-full mt-2 animate-pulse"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const bg = document.getElementById("hero-bg")
+  const fg = document.getElementById("hero-fg")
+
+  const handleScroll = () => {
+    const scrollY = window.scrollY
+    if (bg) bg.style.transform = `translateY(${scrollY * 0.5}px)`
+    if (fg) fg.style.transform = `translateY(${scrollY * 0.3}px)`
+  }
+
+  window.addEventListener("scroll", handleScroll)
+</script>

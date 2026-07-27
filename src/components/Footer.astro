@@ -1,0 +1,98 @@
+---
+import { Mail, Phone } from "lucide-react"
+import { FacebookIcon, InstagramIcon } from "@/components/icons/social-icons"
+
+interface Props {
+  locale?: "es" | "en"
+}
+
+const { locale = "es" } = Astro.props
+
+const translations = {
+  en: {
+    company: "A&M Travel Service",
+    description: "Your trusted partner for sustainable tourism transportation in Guanacaste, Costa Rica.",
+    quickLinks: "Quick Links",
+    contact: "Contact Info",
+    followUs: "Follow Us",
+    rights: "All rights reserved.",
+    privacy: "Privacy Policy",
+    terms: "Terms of Service",
+    links: { home: "Home", services: "Services", about: "About", contact: "Contact" },
+  },
+  es: {
+    company: "A&M Travel Service",
+    description: "Su socio de confianza para el transporte turístico sostenible en Guanacaste, Costa Rica.",
+    quickLinks: "Enlaces Rápidos",
+    contact: "Información de Contacto",
+    followUs: "Síguenos",
+    rights: "Todos los derechos reservados.",
+    privacy: "Política de Privacidad",
+    terms: "Términos de Servicio",
+    links: { home: "Inicio", services: "Servicios", about: "Nosotros", contact: "Contacto" },
+  },
+}
+
+const t = translations[locale]
+const basePath = locale === "es" ? "/es" : ""
+const year = new Date().getFullYear()
+---
+
+<footer class="bg-muted/50 border-t">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="lg:col-span-2">
+        <div class="flex items-center space-x-2 mb-4">
+          <div class="w-10 h-10 bg-gradient-to-br flex items-center justify-center">
+            <div class="relative w-[60px] h-[60px]">
+              <img src="/logo-negro.png" alt="Logo claro" class="absolute inset-0 h-full w-full rounded-full object-contain block dark:hidden" />
+              <img src="/logo.png" alt="Logo oscuro" class="absolute inset-0 h-full w-full rounded-full object-contain hidden dark:block" />
+            </div>
+          </div>
+          <span class="font-bold text-xl text-foreground">{t.company}</span>
+        </div>
+        <p class="text-muted-foreground mb-6 max-w-md">{t.description}</p>
+        <div class="flex space-x-4">
+          <div class="flex items-center space-x-2 text-sm text-muted-foreground">
+            <Phone className="w-4 h-4" />
+            <span>+506 8668-8651</span>
+          </div>
+          <div class="flex items-center space-x-2 text-sm text-muted-foreground">
+            <Mail className="w-4 h-4" />
+            <span>travelserviceam@gmail.com</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-semibold text-foreground mb-4">{t.quickLinks}</h3>
+        <ul class="space-y-2">
+          <li><a href={`${basePath}#home`} class="text-muted-foreground hover:text-emerald-600 transition-colors duration-200">{t.links.home}</a></li>
+          <li><a href={`${basePath}#services`} class="text-muted-foreground hover:text-emerald-600 transition-colors duration-200">{t.links.services}</a></li>
+          <li><a href={`${basePath}#about`} class="text-muted-foreground hover:text-emerald-600 transition-colors duration-200">{t.links.about}</a></li>
+          <li><a href={`${basePath}#contact`} class="text-muted-foreground hover:text-emerald-600 transition-colors duration-200">{t.links.contact}</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-semibold text-foreground mb-4">{t.followUs}</h3>
+        <div class="flex space-x-3">
+          <a href="#" class="w-10 h-10 bg-muted rounded-full flex items-center justify-center hover:bg-emerald-600 hover:text-white transition-colors duration-200" aria-label="Facebook">
+            <FacebookIcon className="w-5 h-5" />
+          </a>
+          <a href="#" class="w-10 h-10 bg-muted rounded-full flex items-center justify-center hover:bg-emerald-600 hover:text-white transition-colors duration-200" aria-label="Instagram">
+            <InstagramIcon className="w-5 h-5" />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-border mt-8 pt-8 flex flex-col sm:flex-row justify-between items-center">
+      <p class="text-sm text-muted-foreground">© {year} {t.company}. {t.rights}</p>
+      <div class="flex space-x-6 mt-4 sm:mt-0">
+        <a href="#" class="text-sm text-muted-foreground hover:text-emerald-600 transition-colors duration-200">{t.privacy}</a>
+        <a href="#" class="text-sm text-muted-foreground hover:text-emerald-600 transition-colors duration-200">{t.terms}</a>
+      </div>
+    </div>
+  </div>
+</footer>

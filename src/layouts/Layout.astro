@@ -1,0 +1,60 @@
+---
+import "@/styles/global.css"
+
+interface Props {
+  locale?: "es" | "en"
+  title?: string
+  description?: string
+}
+
+const {
+  locale = "es",
+  title = locale === "en"
+    ? "A&M Travel Service - Explore Costa Rica"
+    : "A&M Travel Service - Explora Costa Rica",
+  description = locale === "en"
+    ? "Safe and comfortable travel across Costa Rica with A&M Travel Service."
+    : "Viajes seguros y cómodos por Costa Rica con A&M Travel Service.",
+} = Astro.props
+
+const siteUrl = "https://aymtraverlservice.vercel.app"
+const pageUrl = locale === "en" ? `${siteUrl}/en` : siteUrl
+const ogImage = `${siteUrl}/og-image.png`
+const ogLocale = locale === "en" ? "en_US" : "es_CR"
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/front-bus.ico" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content="Costa Rica, transporte turístico, viajes, A&M Travel Service, shuttle, tours" />
+    <meta name="author" content="A&M Travel Service" />
+    <link rel="canonical" href={pageUrl} />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:site_name" content="A&M Travel Service" />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A&M Travel Service - Costa Rica" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:site" content="@amtravelservice" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
